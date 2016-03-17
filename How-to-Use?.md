@@ -61,3 +61,8 @@ Simple, just add the followings in your code:
     ````
 
     ![Honeybadger Screenshot](https://dl.dropboxusercontent.com/u/4671085/Screenshot%202016-03-17%2011.54.43.png)
+
+# Note
+1. `metric_pulse` relies on `RabbitMQ` and `bunny` (https://github.com/ruby-amqp/bunny)
+2. `new_relic_logger` automatically detects the environment setup and push the metric based on it. You can control the environment using `DEFAULT_ENV` (this is the special environment key for `metric_pulse` only) or `RAILS_ENV` when you start your rails app.
+3. As of now, `honeybadger_logger` only reports the exception only when `MetricPulse::Env.env` is set to production.
