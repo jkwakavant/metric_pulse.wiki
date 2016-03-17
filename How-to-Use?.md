@@ -45,10 +45,8 @@ Simple, just add the followings in your code:
  * New Relic
 
    ````ruby
-   custom_metric = {}
-   custom_metric[:key]   = 'error_rate'
-   custom_metric[:value] = 100
-   MetricPulse::Logger::Base.report(custom_metric, "new_relic_logger")
+   payload = {key: 'error_rate', value: 100}
+   MetricPulse::Logger::Base.report(payload, "new_relic_logger")
    ````
 
       ![New Relic Custom Dashboard](https://dl.dropboxusercontent.com/u/4671085/Screenshot%202016-03-17%2011.50.28.png)
@@ -56,8 +54,8 @@ Simple, just add the followings in your code:
  * Honeybadger
 
     ````ruby
-    exception = StandardError.new('this is a metric_pulse gem test')
-    MetricPulse::Logger::Base.report(exception, "honeybadger_logger")
+    payload = {key: 'exception', value: StandardError.new('this is a metric_pulse gem test')}
+    MetricPulse::Logger::Base.report(payload, "honeybadger_logger")
     ````
 
     ![Honeybadger Screenshot](https://dl.dropboxusercontent.com/u/4671085/Screenshot%202016-03-17%2011.54.43.png)
