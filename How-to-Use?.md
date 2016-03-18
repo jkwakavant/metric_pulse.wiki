@@ -17,12 +17,44 @@
    gem 'metric_pulse', :git => 'https://github.com/jkwakavant/metric_pulse.git'
    ````
 
- * Add newrelic initialization under `config/initializers/`
+ * (Optional) Add `NewRelic` initialization (`newrelic.rb`) under `config/initializers/`
 
     ````ruby
     agent = NewRelic::Agent.instance
     NewRelic::Agent.manual_start unless agent.started?
     ````
+
+ * (Optional) Add `MetricPulse` initialization files
+
+     * `metric_pulse.yml` under `config/`
+
+        ````yaml
+        --- 
+        routing_keys:
+          - new_relic_logger
+          - honeybadger_logger
+        allowed_keys:  
+          new_relic_logger:
+            - error_rate
+          honeybadger_logger:
+            - error
+            - exception
+        ...
+        ````
+ 
+     * `metric_pulse.rb` under `config/initializers/`
+
+       ````ruby
+       conf_yml = File.exists?("#{Rails.root}/config/metric_pulse.yml") ? YAML.load_file("#{Rails.root}/config/metric_pulse.yml") : {}
+
+       unless conf_yml.blank?
+         MetricPulse::configure do |c|
+           c.routing_keys = conf_yml["routing_keys"]
+           c.allowed_keys = conf_yml["allowed_keys"]
+           ...
+         end
+       end
+       ````
 
 3. How to use?
 Simple, just add the followings in your code:
