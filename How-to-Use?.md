@@ -17,14 +17,14 @@
    gem 'metric_pulse', :git => 'https://github.com/jkwakavant/metric_pulse.git'
    ````
 
- * (Optional) Add `NewRelic` initialization (`newrelic.rb`) under `config/initializers/`
+ * _**(Optional)**_ Add `NewRelic` initialization (`newrelic.rb`) under `config/initializers/`
 
     ````ruby
     agent = NewRelic::Agent.instance
     NewRelic::Agent.manual_start unless agent.started?
     ````
 
- * (Optional) Add `MetricPulse` initialization files
+ * _**(Optional)**_ Add `MetricPulse` initialization files
 
      * `metric_pulse.yml` under `config/`
 
