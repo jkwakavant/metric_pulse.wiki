@@ -28,18 +28,23 @@
 Simple, just add the followings in your code:
  * New Relic
    ````ruby
-   custom_metric = {}
-   custom_metric[:key]   = 'whatever_metric_name'
-   custom_metric[:value] = 'any_value_you_want_to_report_to_new_relic'
-   MetricPulse::Logger::Base.report(custom_metric, "new_relic_logger")
+   payload = {key: 'custom_metric_name', value: 'any_value_you_want_to_report_to_new_relic'}
+   MetricPulse::Logger::Base.report(payload, "new_relic_logger")
    ````
 
  * Honeybadger
 
     ````ruby
-    exception = 'whatever_exception_you_want_to_report_to_honeybadger'
-    MetricPulse::Logger::Base.report(exception, "honeybadger_logger")
+    payload = {key: 'types_of_alert', value: 'value_you_want_to_alert_to_honeybadger'}
+    MetricPulse::Logger::Base.report(payload, "honeybadger_logger")
     ````
+
+ * Any applicable endpoints: if you do not explicitly specify the endpoint to push your metric, the gem broadcasts the metric to all applicable endpoints.
+    
+      ````ruby
+      payload = {key: 'custom_metric_name', value: 'your_metric_value'}
+      MetricPulse::Logger::Base.report(payload)
+      ````
 
 4. Example
  * New Relic
